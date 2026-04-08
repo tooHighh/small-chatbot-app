@@ -1,0 +1,21 @@
+<main style="max-width: 720px; margin: 30px auto; font-family: Arial, sans-serif;">
+  <h1>AI Chat</h1>
+  <div style="border: 1px solid #ddd; padding: 12px; min-height: 240px; margin-bottom: 12px;">
+    <div *ngFor="let msg of messages" style="margin-bottom: 10px;">
+      <strong>{{ msg.role === 'user' ? 'You' : 'AI' }}:</strong>
+      <span>{{ msg.text }}</span>
+    </div>
+  </div>
+  <div style="display: flex; gap: 8px;">
+    <input
+      [(ngModel)]="input"
+      (keyup.enter)="send()"
+      [disabled]="loading"
+      placeholder="Type your message..."
+      style="flex: 1; padding: 10px;"
+    />
+    <button (click)="send()" [disabled]="loading" style="padding: 10px 14px;">
+      {{ loading ? 'Sending...' : 'Send' }}
+    </button>
+  </div>
+</main>
